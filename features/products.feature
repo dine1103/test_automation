@@ -9,5 +9,6 @@ Feature: Product Verification
     Then I should be redirected to the inventory page
 
   Scenario: Get all products with their ProductName and Price
+
     And I get all products with their name and price
 

@@ -8,11 +8,11 @@ Feature: Shopping Cart
     When I login as "standardUser"
     Then I should be redirected to the inventory page
 
-  @demo
+
   Scenario: Add multiple products to cart and verify cart page items
     When I add the following products to cart:
-      | Sauce Labs Backpack       |
-      | Sauce Labs Bike Light     |
+      | Sauce Labs Backpack   |
+      | Sauce Labs Bike Light |
     Then the cart badge should show 2 items
     When I open the shopping cart
     Then I should see product "Sauce Labs Backpack" with correct quantity and description in cart

@@ -32,6 +32,10 @@ class LoginPage extends BaseLib {
   async isErrorDisplayed() {
     return await this.isElementVisible(this.selectors.errorMessage);
   }
+
+  async navigateTo(url) {
+    await this.page.goto(url, { waitUntil: 'networkidle' });
+  }
 }
 
 module.exports = LoginPage;

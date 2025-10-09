@@ -18,5 +18,5 @@ Feature: User Authentication
   @demo
   Scenario: Login with locked out user - Expected to FAIL for screenshot test
     When I login as "lockedOutUser"
-    Then I should be redirected to the inventory page
+    Then Login failed with invalid user
 

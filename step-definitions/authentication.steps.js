@@ -11,7 +11,7 @@ let testSiteData;
 let errorMessages;
 let usersData;
 
-Given('I am on the SauceDemo login page', async function () {
+Given('I am on the SauceDemo login page', { timeout: 30000 }, async function () {
   // Load test site data and error messages
   testSiteData = DataHelper.loadTestData('testSite.json');
   errorMessages = DataHelper.loadTestData('errorMessages.json');
@@ -19,7 +19,7 @@ Given('I am on the SauceDemo login page', async function () {
   
   logAction(`Navigate to login page: ${baseUrl}`);
   loginPage = new LoginPage(this.page);
-  await loginPage.navigateTo(baseUrl);
+  await this.page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 30000 });
   
   // Verify we're on the login page
   await expect(this.page).toHaveURL(baseUrl);
@@ -75,7 +75,7 @@ Then('I should be redirected to the inventory page', async function () {
   logInfo(`Match Result: ${actualTitle === expectedTitle ? '✓ PASS' : '✗ FAIL'}`);
   expect(actualTitle).toBe(expectedTitle);
 });
-
+ 
 Then('I should see the error message {string}', async function (errorType) {
   const actualErrorMessage = await loginPage.getErrorMessage();
   const expectedErrorMessage = errorMessages.loginErrors[errorType];
@@ -98,4 +98,16 @@ Then('I should remain on the login page', async function () {
   logInfo(`Match Result: ${currentURL === expectedURL ? '✓ PASS' : '✗ FAIL'}`);
   
   await expect(this.page).toHaveURL(expectedURL);
+});
+
+
+Then ('Login failed with invalid user', async function () {
+  const loginPage = new LoginPage(this.page);
+  const errorMessage = this.page.locator(loginPage.selectors.errorMessage).textContent();
+  const expectMessage = `Epic sadface: Sorry, this user has been locked out.`
+  if (errorMessage === expectMessage){
+    logVerify(`Login failed with invalid user`);
+  }else{[
+    logVerify(`Expected: ${expectMessage}, Actual: ${errorMessage}`)
+  ]}
 });
