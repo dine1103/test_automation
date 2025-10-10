@@ -15,7 +15,7 @@ Feature: User Authentication
     Then I should see the error message "invalidCredentials"
     And I should remain on the login page
 
-  @demo
+
   Scenario: Login with locked out user - Expected to FAIL for screenshot test
     When I login as "lockedOutUser"
     Then Login failed with invalid user
