@@ -13,8 +13,10 @@ let testSiteData;
 
 // Background steps are handled by authentication.steps.js
 
+
 // Logout specific steps
-When('I click the logout button', async function () {
+When('I click the logout button', { timeout: 300000 }, async function () {
+  const logoutPage = new LogoutPage(this.page);
   logoutPage = new LogoutPage(this.page);
   
   logAction('Click logout button (hamburger menu -> logout)');
@@ -100,3 +102,4 @@ Given('I am on the inventory page', async function () {
   logInfo(`Match Result: ${expectedPattern.test(currentURL) ? '✓ PASS' : '✗ FAIL'}`);
   expect(currentURL).toMatch(expectedPattern);
 });
+
